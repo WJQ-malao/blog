@@ -1,0 +1,213 @@
+/* 小游戏子页公共外壳覆盖：只覆盖外层导航/面板/标题/按钮，棋盘与棋子内部配色保持原样 */
+body {
+  color: var(--text-soft);
+  background: var(--bg);
+  background-attachment: initial;
+  transition: background-color .25s ease, color .25s ease;
+}
+body::before, body::after { display: none; }
+
+body nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  min-height: 70px;
+  margin: 0;
+  padding: 10px max(24px, calc((100% - 1180px) / 2));
+  flex-wrap: nowrap;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg);
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+body nav .brand img {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  border: 1px solid var(--line-strong);
+  object-fit: cover;
+}
+.brand-text {
+  font-family: "Literata", "PingFang SC", "Microsoft YaHei", serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+}
+body nav .nav-links {
+  display: flex;
+  flex-direction: row;
+  width: auto;
+  flex-wrap: nowrap;
+  gap: 10px;
+  padding-top: 0;
+}
+body nav .nav-links a,
+body nav.open .nav-links a {
+  color: var(--text-dim);
+  font-size: 15px;
+  padding: 7px 14px;
+  border-top: 0;
+  border-radius: 999px;
+  text-decoration: none;
+}
+body nav .nav-links a:hover { color: var(--text); background: var(--surface-hover); }
+body nav .nav-links a.active { color: var(--pill-text); font-weight: 600; background: var(--pill-bg); }
+body nav .nav-links a.lang-toggle {
+  margin-left: 4px;
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 13.5px;
+  color: var(--text-soft);
+}
+body nav .menu-toggle {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  color: var(--text-soft);
+  padding: 0;
+}
+body nav .menu-toggle svg { width: 20px; height: 20px; }
+body nav .nav-links a.nav-overflow { display: none; }
+body nav .nav-overflow-panel {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: max(24px, calc((100% - 1180px) / 2));
+  left: auto;
+  min-width: 196px;
+  padding: 8px;
+  flex-direction: column;
+  gap: 2px;
+  background: var(--panel-bg);
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  box-shadow: var(--panel-shadow);
+  z-index: 60;
+}
+body nav.open .nav-overflow-panel { display: flex; }
+body nav .nav-overflow-panel a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--text-soft);
+  font-size: 15px;
+  background: transparent;
+}
+body nav .nav-overflow-panel a:hover { background: var(--surface-hover); color: var(--text); }
+.mobile-only { display: none !important; }
+
+body .container {
+  width: min(920px, calc(100% - 48px));
+  padding: 36px 0 48px;
+}
+body .game-card {
+  background: var(--surface);
+  border: none;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  padding: 28px 30px;
+  color: var(--text-soft);
+}
+body h1 {
+  background: none;
+  color: var(--text);
+  -webkit-text-fill-color: currentColor;
+  font-family: "Literata", "PingFang SC", "Microsoft YaHei", serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin-bottom: 10px;
+}
+body .tip { color: var(--text-dim); }
+body .btn, body .back-btn {
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: inherit;
+  box-shadow: none;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+body .btn:hover, body .back-btn:hover {
+  border-color: var(--accent2);
+  background: var(--surface-hover);
+  box-shadow: none;
+}
+body .score-box {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--text-dim);
+}
+body .score-box b {
+  color: var(--accent2);
+  font-family: "JetBrains Mono", Consolas, monospace;
+}
+body .status { color: var(--text); }
+body .hud { color: var(--text-soft); }
+body .hud .counter { color: var(--accent2); font-family: "JetBrains Mono", Consolas, monospace; }
+body :focus-visible { outline: 2px solid var(--accent2); outline-offset: 3px; }
+
+@media (min-width: 761px) and (max-width: 900px) {
+  body nav .nav-links { gap: 4px; margin-left: 16px; }
+  body nav .nav-links a { font-size: 14px; padding: 6px 10px; }
+  .brand-text { font-size: 18px; }
+}
+
+@media (max-width: 760px) {
+  body nav { min-height: 64px; padding: 8px 16px; gap: 10px; flex-wrap: nowrap; }
+  body nav .brand { flex-shrink: 0; }
+  body nav .brand img { width: 34px; height: 34px; }
+  .brand-text { font-size: 18px; white-space: nowrap; }
+  body nav .nav-links, body nav.open .nav-links {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+    margin-left: auto;
+    margin-right: 0;
+    gap: 10px;
+    padding-top: 0;
+    flex-wrap: nowrap;
+  }
+  body nav .nav-links a:not(.lang-toggle) { display: none; }
+  body nav .nav-links a.lang-toggle, body nav.open .nav-links a.lang-toggle {
+    display: inline-flex;
+    margin-left: 0;
+    white-space: nowrap;
+    padding: 5px 11px;
+    font-size: 13px;
+    border: 1px solid var(--line-strong);
+  }
+  body nav .nav-overflow-panel { display: none; right: 16px; left: 16px; min-width: 0; }
+  body nav.open .nav-overflow-panel { display: flex; }
+  body nav .nav-overflow-panel .mobile-only { display: flex !important; }
+  body .container { width: calc(100% - 32px); padding: 24px 0 36px; }
+  body .game-card { padding: 20px 18px; }
+  body h1 { font-size: 24px; }
+}
+
+.nav-links a.lang-toggle { flex-shrink: 0; }
+
+/* 固定悬浮导航占位 */
+body .container { padding-top: 108px; }
+@media (max-width: 760px) { body .container { padding-top: 88px; } }

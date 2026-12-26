@@ -6,6 +6,8 @@
 <title>打砖块 · WJQ Blog</title>
 <meta name="description" content="霓虹街机风打砖块">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<script>document.documentElement.dataset.theme = localStorage.getItem('site-theme-v3') || 'light';</script>
+<link rel="stylesheet" href="/css/themes.css">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { min-height: 100%; }
@@ -155,27 +157,44 @@
     nav.open .nav-links { display: flex; }
   }
 </style>
+<link rel="stylesheet" href="/game/shell.css">
+<link rel="stylesheet" href="/css/navbar.css">
 </head>
 <body>
 
-<nav>
+<nav class="site-nav">
   <a class="brand" href="/">
     <img src="/img/avatar.jpg" alt="头像">
+    <span class="brand-text">WJQ Blog</span>
   </a>
   <div class="nav-links">
-    <a href="/">首页</a>
-    <a href="/blog/">博客</a>
-    <a href="/archives/" class="nav-overflow">归档</a>
+    <a href="/"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg><span data-zh="首页" data-en="Home">首页</span></a>
+    <a href="/about/"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span data-zh="关于我" data-en="About">关于我</span></a>
+    <a href="/blog/"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span data-zh="博客" data-en="Blog">博客</span></a>
+    <a href="/sites/"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-zh="个人站点" data-en="Personal Sites">个人站点</span></a>
+    <a href="/game/" title="小游戏"><svg class="nav-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="4"/><path d="M7 10v4M5 12h4M15.5 11h.01M17.5 13h.01"/></svg><span data-zh="GAME" data-en="GAME">GAME</span></a>
+    <a href="/archives/" class="nav-overflow" data-zh="归档" data-en="Archives">归档</a>
     <a href="https://gitee.com/wujiang-j" class="nav-overflow" target="_blank" rel="noopener">Gitee</a>
-    <a href="/subscribe/" class="nav-overflow">RSS</a>
-    <a href="/game/">GAME</a>
+    <a href="/subscribe/" class="nav-overflow" title="RSS 订阅">RSS</a>
+    <a href="javascript:;" class="settings-toggle nav-overflow" data-zh="设置" data-en="Settings">设置</a>
+    <a href="javascript:;" class="lang-toggle">English</a>
+  </div>
+  <div class="nav-actions">
+    <button type="button" class="settings-icon-btn theme-toggle-btn" aria-label="切换明暗模式" title="切换明暗模式"><svg class="ico-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z" fill="#FFFFFF"/></svg></button>
+    <button type="button" class="settings-icon-btn settings-toggle" aria-label="换肤设置" title="换肤设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+    <button class="menu-toggle" aria-label="菜单" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
   <div class="nav-overflow-panel">
-    <a href="/archives/">归档</a>
+    <a href="/" class="mobile-only" data-zh="首页" data-en="Home">首页</a>
+    <a href="/about/" class="mobile-only" data-zh="关于我" data-en="About">关于我</a>
+    <a href="/blog/" class="mobile-only" data-zh="博客" data-en="Blog">博客</a>
+    <a href="/sites/" class="mobile-only" data-zh="个人站点" data-en="Personal Sites">个人站点</a>
+    <a href="/game/" class="mobile-only" title="小游戏">GAME</a>
+    <a href="/archives/" data-zh="归档" data-en="Archives">归档</a>
     <a href="https://gitee.com/wujiang-j" target="_blank" rel="noopener">Gitee</a>
-    <a href="/subscribe/">RSS</a>
+    <a href="/subscribe/" title="RSS 订阅">RSS</a>
+    <a href="javascript:;" class="settings-toggle" data-zh="设置" data-en="Settings">设置</a>
   </div>
-  <button class="menu-toggle" aria-label="菜单">☰</button>
 </nav>
 
 <main class="container">
@@ -381,6 +400,8 @@
 })();
 </script>
 
+<script src="/js/lang.js"></script>
+<script src="/js/settings.js"></script>
 <script src="/js/nav.js"></script>
 </body>
 </html>
