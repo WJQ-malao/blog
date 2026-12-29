@@ -639,8 +639,9 @@ html[data-theme="light"] .about-page {
   .nav-links a.lang-toggle { white-space: nowrap; padding: 5px 11px; font-size: 13px; margin-left: 0; }
   .nav-overflow-panel { right: 16px; left: 16px; min-width: 0; }
   .nav-overflow-panel .mobile-only { display: flex !important; }
-  .container,   .list-toolbar { flex-direction: column; gap: 10px; }
-  .sort-btn { width: 100%; }
+  .list-toolbar { flex-direction: row; align-items: center; gap: 10px; margin-bottom: 20px; }
+  .search-input { flex: 1; min-width: 0; padding: 10px 16px; }
+  .sort-btn { width: auto; flex-shrink: 0; padding: 10px 14px; }
   .page-title { font-size: 26px; }
   .post-card { padding: 20px 20px; }
   .post-card h2 { font-size: 19px; }

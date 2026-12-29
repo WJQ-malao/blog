@@ -117,6 +117,23 @@ body nav.site-nav .nav-links a.lang-toggle:hover { background: rgba(255, 255, 25
 .settings-icon-btn:hover { background: rgba(255, 255, 255, .2); color: #FFFFFF; }
 .settings-icon-btn svg { width: 18px; height: 18px; display: block; }
 
+/* 顶栏中英文切换简写按钮（月亮左侧），替代原导航链接里的长胶囊 */
+body nav.site-nav .nav-links a.lang-toggle,
+body nav.site-nav.open .nav-links a.lang-toggle { display: none !important; }
+/* 调色板换肤统一收进汉堡菜单内的主题色点，顶栏不再单独显示换肤滑块按钮 */
+body nav.site-nav .nav-actions .settings-toggle { display: none !important; }
+body nav.site-nav .nav-actions .lang-switch-btn {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: .02em;
+  color: rgba(255, 255, 255, .95);
+}
+
 body nav.site-nav .menu-toggle,
 body nav.site-nav.open .menu-toggle {
   width: 40px;
@@ -238,4 +255,273 @@ body nav.site-nav .nav-actions {
 html[data-theme="dark"] body nav.site-nav .nav-links a.active {
   color: #FFFFFF;
   background: rgba(255, 255, 255, .14);
+}
+
+/* 菜单展开遮罩：拦截外部点击与触摸滑动，避免穿透到背景内容 */
+.nav-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  display: none;
+  background: rgba(10, 20, 36, .18);
+  touch-action: none;
+}
+.nav-backdrop.open { display: block; }
+
+/* 手机与平板（<=980px）统一抽屉式菜单：品牌名保留、顶栏精简为月亮+汉堡、面板全宽对齐、底部集成语言与一键色点换肤 */
+@media (max-width: 980px) {
+  body nav.site-nav {
+    top: 12px;
+    width: calc(100% - 24px);
+    min-height: 56px;
+    padding: 8px 12px;
+    gap: 10px;
+    border-radius: 14px;
+  }
+  body nav.site-nav .brand-text { display: inline !important; font-size: 17px; }
+  body nav.site-nav .brand img { width: 34px; height: 34px; }
+  body nav.site-nav .nav-links { display: none !important; }
+  body nav.site-nav .nav-actions { margin-left: auto; gap: 8px; }
+  body nav.site-nav .nav-actions .settings-toggle { display: none !important; }
+  body nav.site-nav .menu-toggle,
+  body nav.site-nav.open .menu-toggle { display: inline-flex !important; }
+
+  body nav.site-nav .nav-overflow-panel,
+  body nav.site-nav.open .nav-overflow-panel {
+    top: calc(100% + 8px) !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 8px !important;
+    gap: 2px !important;
+    max-height: calc(100dvh - 96px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+    border-radius: 14px;
+  }
+  body nav.site-nav.open .nav-overflow-panel { display: flex !important; flex-direction: column; }
+  body nav.site-nav .nav-overflow-panel .mobile-only { display: flex !important; }
+
+  body nav.site-nav .nav-overflow-panel a,
+  body nav.site-nav.open .nav-overflow-panel a {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--text-soft);
+    text-decoration: none;
+    background: transparent;
+  }
+  body nav.site-nav .nav-overflow-panel a svg.nav-item-ico,
+  body nav.site-nav .nav-overflow-panel a svg:first-child {
+    width: 17px; height: 17px; flex-shrink: 0; opacity: .85;
+  }
+  body nav.site-nav .nav-overflow-panel a:hover { background: var(--surface-hover); color: var(--text); }
+  body nav.site-nav .nav-overflow-panel a.active {
+    background: var(--pill-bg);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  /* 确保放在 display:flex!important 之后且更高优先级，防止被覆盖 */
+  body nav.site-nav .nav-overflow-panel a.settings-toggle,
+  body nav.site-nav.open .nav-overflow-panel a.settings-toggle { display: none !important; }
+
+  body nav.site-nav .mp-panel-footer {
+    margin-top: 6px;
+    padding: 10px 10px 8px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  body nav.site-nav .mp-lang-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  body nav.site-nav .mp-label { font-size: 12.5px; color: var(--text-dim); }
+  body nav.site-nav .mp-lang-btn {
+    background: var(--surface-hover);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 36px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  body nav.site-nav .mp-theme-dots { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 2px; }
+  body nav.site-nav .mp-theme-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(100, 116, 139, .35);
+    padding: 0;
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  body nav.site-nav .mp-theme-dot.is-active {
+    box-shadow: 0 0 0 2px var(--panel-bg), 0 0 0 4px var(--accent);
+    transform: scale(1.05);
+  }
+}
+
+/* 电脑端（>980px）参考手机端使用右侧 ≡ 菜单承载归档/Gitee/RSS 与语言、换肤色点 */
+@media (min-width: 981px) {
+  body nav.site-nav .nav-overflow-panel,
+  body nav.site-nav.open .nav-overflow-panel {
+    width: 304px;
+    min-width: 304px;
+    max-height: calc(100dvh - 96px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px;
+    gap: 2px;
+  }
+  body nav.site-nav .nav-overflow-panel a,
+  body nav.site-nav.open .nav-overflow-panel a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--text-soft);
+    text-decoration: none;
+    background: transparent;
+  }
+  body nav.site-nav .nav-overflow-panel a svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    opacity: .85;
+  }
+  body nav.site-nav .nav-overflow-panel a:hover { background: var(--surface-hover); color: var(--text); }
+  body nav.site-nav .nav-overflow-panel a.active {
+    background: var(--pill-bg);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  body nav.site-nav .nav-overflow-panel .mobile-only { display: none !important; }
+
+  body nav.site-nav .mp-panel-footer {
+    margin-top: 6px;
+    padding: 10px 10px 8px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  body nav.site-nav .mp-lang-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  body nav.site-nav .mp-label { font-size: 12.5px; color: var(--text-dim); }
+  body nav.site-nav .mp-lang-btn {
+    background: var(--surface-hover);
+    color: var(--text);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    min-height: 36px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  body nav.site-nav .mp-theme-dots { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 2px; }
+  body nav.site-nav .mp-theme-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(100, 116, 139, .35);
+    padding: 0;
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease;
+  }
+  body nav.site-nav .mp-theme-dot.is-active {
+    box-shadow: 0 0 0 2px var(--panel-bg), 0 0 0 4px var(--accent);
+    transform: scale(1.05);
+  }
+}
+
+/* 汉堡下拉底部排版统一：色点单行均分不换行、间距一致（覆盖上方桌面/移动端媒体查询内旧值） */
+body nav.site-nav .mp-panel-footer {
+  margin-top: 6px;
+  padding: 12px 12px 10px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+body nav.site-nav .mp-lang-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+body nav.site-nav .mp-theme-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+body nav.site-nav .mp-label { font-size: 12.5px; line-height: 1.4; color: var(--text-dim); white-space: nowrap; }
+body nav.site-nav .mp-theme-dots {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-top: 0;
+}
+body nav.site-nav .mp-theme-dot {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(100, 116, 139, .35);
+  padding: 0;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+body nav.site-nav .mp-theme-dot.is-active {
+  box-shadow: 0 0 0 2px var(--panel-bg), 0 0 0 4px var(--accent);
+  transform: none;
+}
+
+@media (min-width: 981px) {
+  body nav.site-nav .nav-overflow-panel,
+  body nav.site-nav.open .nav-overflow-panel {
+    width: 320px;
+    min-width: 320px;
+  }
+  body nav.site-nav .nav-overflow-panel a,
+  body nav.site-nav.open .nav-overflow-panel a {
+    min-height: 40px;
+    padding: 8px 12px;
+    gap: 10px;
+    line-height: 1.4;
+  }
+  body nav.site-nav .nav-overflow-panel a svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    display: block;
+  }
 }

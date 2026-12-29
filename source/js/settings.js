@@ -15,7 +15,7 @@
   var ICO_CHEVRON = '<svg class="ui-ico" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>';
 
   function cur() { return localStorage.getItem(KEY) || 'light'; }
-  function lang() { return localStorage.getItem('site-lang') || 'en'; }
+  function lang() { return localStorage.getItem('site-lang') || 'zh'; }
 
   var panel = null;
 
@@ -90,7 +90,7 @@
       });
       var nav = t.closest('nav');
       var r = nav ? nav.getBoundingClientRect() : t.getBoundingClientRect();
-      if (window.innerWidth < 760) {
+      if (window.innerWidth < 980) {
         panel.style.top = (r.bottom + 10) + 'px';
         panel.style.left = '16px';
         panel.style.right = '16px';

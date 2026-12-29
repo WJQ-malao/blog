@@ -8,7 +8,11 @@
     });
     document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
     document.querySelectorAll('.lang-toggle').forEach(function (b) {
-      b.textContent = lang === 'en' ? '中文' : 'English';
+      if (b.classList.contains('lang-switch-btn')) {
+        b.textContent = lang === 'en' ? '中' : 'EN';
+      } else {
+        b.textContent = lang === 'en' ? '中文' : 'English';
+      }
     });
     localStorage.setItem(KEY, lang);
   }
@@ -21,5 +25,5 @@
     }
   });
 
-  apply(localStorage.getItem(KEY) || 'en');
+  apply(localStorage.getItem(KEY) || 'zh');
 })();

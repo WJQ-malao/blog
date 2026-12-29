@@ -7,7 +7,7 @@
 <meta name="description" content="休息一下，玩会儿恐龙跑酷">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <script>document.documentElement.dataset.theme = localStorage.getItem('site-theme-v3') || 'light';</script>
-<link rel="stylesheet" href="/css/themes.css?v=20261226a">
+<link rel="stylesheet" href="/css/themes.css?v=20261229b">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { min-height: 100%; }
@@ -156,8 +156,8 @@
     nav.open .nav-links { display: flex; }
   }
 </style>
-<link rel="stylesheet" href="/game/shell.css?v=20261226a">
-<link rel="stylesheet" href="/css/navbar.css?v=20261226a">
+<link rel="stylesheet" href="/game/shell.css?v=20261229b">
+<link rel="stylesheet" href="/css/navbar.css?v=20261229h">
 </head>
 <body>
 
@@ -179,20 +179,21 @@
     <a href="javascript:;" class="lang-toggle">English</a>
   </div>
   <div class="nav-actions">
+    <button type="button" class="settings-icon-btn lang-switch-btn lang-toggle" aria-label="切换语言 / Switch language" title="切换语言">EN</button>
     <button type="button" class="settings-icon-btn theme-toggle-btn" aria-label="切换明暗模式" title="切换明暗模式"><svg class="ico-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.8 6.8 0 0 0 9.7 9.7Z" fill="#FFFFFF"/></svg></button>
     <button type="button" class="settings-icon-btn settings-toggle" aria-label="换肤设置" title="换肤设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
     <button class="menu-toggle" aria-label="菜单" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
   <div class="nav-overflow-panel">
-    <a href="/" class="mobile-only" data-zh="首页" data-en="Home">首页</a>
-    <a href="/about/" class="mobile-only" data-zh="关于我" data-en="About">关于我</a>
-    <a href="/blog/" class="mobile-only" data-zh="博客" data-en="Blog">博客</a>
-    <a href="/sites/" class="mobile-only" data-zh="个人站点" data-en="Personal Sites">个人站点</a>
-    <a href="/game/" class="mobile-only" title="小游戏">GAME</a>
-    <a href="/archives/" data-zh="归档" data-en="Archives">归档</a>
-    <a href="https://gitee.com/wujiang-j" target="_blank" rel="noopener">Gitee</a>
-    <a href="/subscribe/" title="RSS 订阅">RSS</a>
-    <a href="javascript:;" class="settings-toggle" data-zh="设置" data-en="Settings">设置</a>
+    <a href="/" class="mobile-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M9 22V12h6v10"/></svg><span data-zh="首页" data-en="Home">首页</span></a>
+    <a href="/about/" class="mobile-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><span data-zh="关于我" data-en="About">关于我</span></a>
+    <a href="/blog/" class="mobile-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg><span data-zh="博客" data-en="Blog">博客</span></a>
+    <a href="/sites/" class="mobile-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-zh="个人站点" data-en="Personal Sites">个人站点</span></a>
+    <a href="/game/" class="mobile-only"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6.5" width="19" height="11" rx="4"/><path d="M7 10v4M5 12h4M15.5 11h.01M17.5 13h.01"/></svg><span data-zh="GAME" data-en="GAME">GAME</span></a>
+    <a href="/archives/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg><span data-zh="归档" data-en="Archives">归档</span></a>
+        <a href="https://github.com/WJQ-malao" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55v-1.94c-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.73.81 1.18 1.83 1.18 3.09 0 4.42-2.69 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span>GitHub</span></a>
+    <a href="https://gitee.com/wujiang-j" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v4a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V7"/></svg><span>Gitee</span></a>
+    <a href="/subscribe/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg><span>RSS</span></a>
   </div>
 </nav>
 
@@ -414,8 +415,8 @@
 })();
 </script>
 
-<script src="/js/lang.js?v=20261226a"></script>
-<script src="/js/settings.js?v=20261226a"></script>
-<script src="/js/nav.js?v=20261226a"></script>
+<script src="/js/lang.js?v=20261229e"></script>
+<script src="/js/settings.js?v=20261229b"></script>
+<script src="/js/nav.js?v=20261229h"></script>
 </body>
 </html>

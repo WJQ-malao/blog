@@ -6,7 +6,7 @@
     zh: { search: '搜索文章…', desc: '最新优先 ↓', asc: '最早优先 ↑', empty: '没有找到相关文章', prev: '← 上一页', next: '下一页 →' },
     en: { search: 'Search posts…', desc: 'Newest first ↓', asc: 'Oldest first ↑', empty: 'No posts found', prev: '← Prev', next: 'Next →' }
   };
-  function lang() { return localStorage.getItem('site-lang') || 'en'; }
+  function lang() { return localStorage.getItem('site-lang') || 'zh'; }
   function t() { return I18N[lang()] || I18N.zh; }
 
   var listEl = document.getElementById('postList');
