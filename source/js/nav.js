@@ -98,40 +98,30 @@
   backdrop.setAttribute('aria-hidden', 'true');
   document.body.appendChild(backdrop);
 
-  var bodyLocked = false;
-  var lockedScrollY = 0;
+  // 不改 body 的 position/overflow，避免隐藏滚动条导致页面宽度变化而左右跳动；
+  // 改为在菜单打开期间拦截面板之外的滚轮与触摸滑动。
+  var scrollGuardActive = false;
 
-  function lockBodyScroll() {
-    if (bodyLocked) return;
-    lockedScrollY = window.scrollY || window.pageYOffset || 0;
-    var s = document.body.style;
-    s.position = 'fixed';
-    s.top = (-lockedScrollY) + 'px';
-    s.left = '0';
-    s.right = '0';
-    s.width = '100%';
-    s.overflow = 'hidden';
-    bodyLocked = true;
-  }
-
-  function unlockBodyScroll() {
-    if (!bodyLocked) return;
-    var s = document.body.style;
-    s.position = '';
-    s.top = '';
-    s.left = '';
-    s.right = '';
-    s.width = '';
-    s.overflow = '';
-    window.scrollTo(0, lockedScrollY);
-    bodyLocked = false;
+  function blockOutsidePanel(e) {
+    if (!scrollGuardActive) return;
+    var target = e.target;
+    var insidePanel = target && target.nodeType === 1 && target.closest && target.closest('.nav-overflow-panel');
+    if (!insidePanel) e.preventDefault();
   }
 
   function syncMenuModal() {
     var isOpen = !!document.querySelector('nav.site-nav.open');
     backdrop.classList.toggle('open', isOpen);
-    if (isOpen) lockBodyScroll();
-    else unlockBodyScroll();
+    if (isOpen !== scrollGuardActive) {
+      scrollGuardActive = isOpen;
+      if (isOpen) {
+        document.addEventListener('wheel', blockOutsidePanel, { passive: false, capture: true });
+        document.addEventListener('touchmove', blockOutsidePanel, { passive: false, capture: true });
+      } else {
+        document.removeEventListener('wheel', blockOutsidePanel, { capture: true });
+        document.removeEventListener('touchmove', blockOutsidePanel, { capture: true });
+      }
+    }
   }
 
   function closeAllMenus() {
